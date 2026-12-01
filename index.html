@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rosetta: encode, hash and decode in your browser</title>
+  <meta name="description" content="Base64, URL, hex, binary, HTML entities, MD5/SHA hashes, HMAC and JWT decoding. Runs offline in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>rosetta</h1>
+      <p>Encode, hash and decode in your browser. Nothing you paste leaves this page.</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="tab-codec" id="t-codec">Encode / Decode</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-hash" id="t-hash">Hash</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-jwt" id="t-jwt">JWT</button>
+    </nav>
+
+    <!-- Encode / Decode -->
+    <section id="tab-codec" role="tabpanel" aria-labelledby="t-codec" class="card">
+      <div class="pills" id="codecs" role="radiogroup" aria-label="Format"></div>
+      <div class="seg" role="radiogroup" aria-label="Direction">
+        <button data-dir="encode" aria-pressed="true">Encode</button>
+        <button data-dir="decode" aria-pressed="false">Decode</button>
+      </div>
+      <label for="codec-in">Input</label>
+      <textarea id="codec-in" rows="6" spellcheck="false" placeholder="Type or paste text"></textarea>
+      <div class="label-row">
+        <label for="codec-out">Output</label>
+        <span class="actions">
+          <button id="codec-swap" class="small" title="Move the output into the input and flip direction">⇅ Swap</button>
+          <button class="small" data-copy="codec-out">Copy</button>
+        </span>
+      </div>
+      <textarea id="codec-out" rows="6" readonly spellcheck="false"></textarea>
+      <p id="codec-err" class="error" role="alert"></p>
+    </section>
+
+    <!-- Hash -->
+    <section id="tab-hash" role="tabpanel" aria-labelledby="t-hash" class="card" hidden>
+      <div class="seg" role="radiogroup" aria-label="Source">
+        <button data-src="text" aria-pressed="true">Text</button>
+        <button data-src="file" aria-pressed="false">File</button>
+      </div>
+      <div id="hash-text-box">
+        <label for="hash-in">Text</label>
+        <textarea id="hash-in" rows="4" spellcheck="false" placeholder="Type or paste text to hash"></textarea>
+      </div>
+      <label id="hash-drop" class="drop" hidden>
+        <input id="hash-file" type="file">
+        <span id="hash-file-label">Drop a file here or click to choose. Handy for checking a download against its published checksum</span>
+      </label>
+      <div class="grid2">
+        <label>HMAC key (optional)
+          <input id="hmac-key" type="text" spellcheck="false" placeholder="Leave empty for plain hashes">
+        </label>
+        <label>Compare with (optional)
+          <input id="hash-compare" type="text" spellcheck="false" placeholder="Paste an expected hash">
+        </label>
+      </div>
+      <label class="check"><input id="hash-upper" type="checkbox"> Uppercase</label>
+      <ul id="hash-out" class="results"></ul>
+      <p id="hash-note" class="muted small-text"></p>
+    </section>
+
+    <!-- JWT -->
+    <section id="tab-jwt" role="tabpanel" aria-labelledby="t-jwt" class="card" hidden>
+      <label for="jwt-in">Token</label>
+      <textarea id="jwt-in" rows="4" spellcheck="false" placeholder="eyJhbGciOi… (a leading 'Bearer ' is fine)"></textarea>
+      <p id="jwt-err" class="error" role="alert"></p>
+      <div id="jwt-out" hidden>
+        <div class="badges" id="jwt-badges"></div>
+        <div class="grid2">
+          <div><div class="label-row"><span class="lbl">Header</span><button class="small" data-copy="jwt-header">Copy</button></div><pre id="jwt-header"></pre></div>
+          <div><div class="label-row"><span class="lbl">Payload</span><button class="small" data-copy="jwt-payload">Copy</button></div><pre id="jwt-payload"></pre></div>
+        </div>
+        <table id="jwt-times"></table>
+        <p class="muted small-text">The signature is <b>not verified</b>: decoding only shows what the token claims. Never paste production tokens into sites you don't trust; this one runs entirely offline.</p>
+      </div>
+    </section>
+
+    <footer class="muted">Open source on <a href="https://github.com/zetatg/rosetta" target="_blank" rel="noopener">GitHub</a>. Works offline once loaded.</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
