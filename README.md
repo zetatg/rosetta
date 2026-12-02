@@ -6,7 +6,7 @@ A small, offline toolbox for the conversions you hit in security classes,
 CTFs and everyday dev work. It's one static page with no dependencies, no
 tracking and no server.
 
-**Live demo:** `https://zetatg.github.io/rosetta/`
+**Live demo:** https://zetatg.github.io/rosetta/
 
 | Encode / Decode | Hash | JWT |
 | --- | --- | --- |
